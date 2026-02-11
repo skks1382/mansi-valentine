@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mansi ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="center">
+<div class="loginBox">
+<h2>Only Mansi Can Enter</h2>
+<input id="pass" type="password" placeholder="Enter name">
+<button onclick="checkLogin()">Enter</button>
+<p id="error"></p>
+</div>
+</div>
+
+<!-- LOGIN SUCCESS TEXT -->
+<div id="loveMsg" class="loveMsg hidden">
+That’s my patnii jii ❤️
+</div>
+
+<!-- LOADING -->
+<div id="loadingPage" class="center hidden">
+<h1>2018 → 2026 memories loading… ❤️</h1>
+</div>
+
+<!-- COVER -->
+<div id="coverPage" class="center hidden">
+<div class="book">
+
+<div class="cover">
+<h1>For My Future Wife 💍</h1>
+<p>Open carefully… it contains my heart ❤️</p>
+<button onclick="openDiary()">Open Diary</button>
+</div>
+
+<div class="cover-back"></div>
+</div>
+</div>
+
+<!-- 💎 DIARY -->
+<div id="diary" class="hidden">
+
+<div class="diary-wrapper">
+
+<!-- LEFT PAGE -->
+<div class="page left" id="leftPage">
+<img id="pagePhoto" src="photos/p1.jpg">
+</div>
+
+<!-- SPIRAL -->
+<div class="spiral"></div>
+
+<!-- RIGHT PAGE -->
+<div class="page right" id="rightPage">
+<h2 id="pageTitle">Mansi ❤️</h2>
+<p id="pageText">Welcome</p>
+</div>
+
+</div>
+
+<!-- NAV BUTTONS -->
+<div class="navBtns">
+<button onclick="prevPage()">◀</button>
+<button onclick="nextPage()">▶</button>
+</div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="song1" src="music/song1.mp3"></audio>
+<audio id="song2" src="music/song2.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

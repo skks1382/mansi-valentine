@@ -1,0 +1,222 @@
+body{
+margin:0;
+background:linear-gradient(270deg,#000,#140018,#000);
+background-size:400% 400%;
+animation:bg 10s infinite;
+font-family:Poppins;
+color:white;
+overflow:hidden;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.center{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+.hidden{display:none}
+
+/* 🔐 LOGIN */
+.loginBox{
+background:#000000cc;
+padding:40px;
+border-radius:15px;
+box-shadow:0 0 40px rgba(255,215,0,0.3);
+}
+
+.loginBox h2{
+font-family:'Great Vibes';
+color:gold;
+font-size:42px;
+}
+
+input{
+padding:12px;
+width:220px;
+margin-top:15px;
+border:none;
+border-radius:8px;
+text-align:center;
+}
+
+button{
+margin-top:20px;
+padding:12px 30px;
+background:gold;
+border:none;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* ❤️ login success text */
+.loveMsg{
+position:absolute;
+top:55%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:42px;
+font-family:'Great Vibes';
+color:gold;
+text-shadow:0 0 20px gold,0 0 40px red;
+animation:zoom 1s ease forwards;
+z-index:99;
+}
+
+@keyframes zoom{
+0%{transform:translate(-50%,-50%) scale(0);opacity:0}
+100%{transform:translate(-50%,-50%) scale(1);opacity:1}
+}
+
+/* 📖 3D COVER */
+.book{
+position:relative;
+width:420px;
+height:560px;
+perspective:2000px;
+}
+
+.cover{
+position:absolute;
+width:100%;
+height:100%;
+background:black;
+border:2px solid gold;
+border-radius:12px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+box-shadow:0 0 50px rgba(255,215,0,0.3);
+transform-origin:left;
+transition:transform 1.2s ease;
+z-index:5;
+}
+
+.cover h1{
+font-family:'Great Vibes';
+color:gold;
+font-size:42px;
+text-align:center;
+}
+
+.cover-back{
+position:absolute;
+width:100%;
+height:100%;
+background:#111;
+border-radius:12px;
+box-shadow:0 0 40px rgba(255,215,0,0.2) inset;
+}
+
+.book.open .cover{
+transform:rotateY(-160deg);
+}
+
+/* 💎 DIARY CORE */
+#diary{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.diary-wrapper{
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* 📄 PAGE */
+.page{
+width:420px;
+height:520px;
+background:#0b0b0b;
+border-radius:10px;
+padding:30px;
+box-shadow:0 0 40px rgba(255,215,0,0.15);
+position:relative;
+transition:transform .6s ease, opacity .6s;
+border:8px solid white;
+}
+
+/* flip animation */
+.page.flip-next{
+transform:rotateY(-25deg) scale(.95);
+opacity:.3;
+}
+.page.flip-prev{
+transform:rotateY(25deg) scale(.95);
+opacity:.3;
+}
+
+/* left photo */
+.left{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.left img{
+max-width:95%;
+max-height:95%;
+object-fit:contain;
+border-radius:10px;
+box-shadow:0 0 25px rgba(0,0,0,0.7);
+}
+
+/* right text */
+.right{
+color:#f5f5f5;
+font-size:18px;
+line-height:1.9;
+font-family:'Dancing Script',cursive;
+letter-spacing:.5px;
+}
+
+.right h2{
+font-family:'Great Vibes';
+color:gold;
+font-size:38px;
+margin-bottom:15px;
+}
+
+/* spiral */
+.spiral{
+width:18px;
+height:520px;
+background:repeating-linear-gradient(
+to bottom,
+silver 0px,
+silver 8px,
+transparent 8px,
+transparent 18px
+);
+box-shadow:0 0 10px rgba(255,255,255,0.4);
+}
+
+/* nav */
+.navBtns{
+margin-top:25px;
+}
+
+.navBtns button{
+padding:12px 26px;
+margin:0 10px;
+font-size:18px;
+background:gold;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+}

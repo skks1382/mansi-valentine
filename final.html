@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Mansi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:'Great Vibes',cursive;
+background:black;
+color:gold;
+}
+
+/* 🌌 NIGHT SKY */
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url('https://i.imgur.com/9QZ7Z6F.png');
+animation:moveStars 60s linear infinite;
+opacity:.6;
+}
+@keyframes moveStars{
+from{background-position:0 0;}
+to{background-position:1000px 800px;}
+}
+
+/* center */
+#main{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+opacity:0;
+transition:1.2s;
+}
+#main.show{opacity:1;}
+
+h1{
+font-size:70px;
+margin:0;
+text-shadow:0 0 40px gold;
+}
+p{
+font-size:28px;
+margin-top:10px;
+}
+
+#photo{
+width:260px;
+border-radius:20px;
+margin-top:25px;
+box-shadow:0 0 40px gold;
+}
+
+button{
+margin-top:30px;
+padding:18px 40px;
+font-size:22px;
+border:none;
+border-radius:40px;
+background:gold;
+cursor:pointer;
+}
+
+/* emoji */
+.blast{
+position:fixed;
+left:50%;
+top:50%;
+font-size:28px;
+pointer-events:none;
+transition:1.5s ease-out;
+}
+
+/* ring */
+#ring{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+font-size:90px;
+opacity:0;
+transition:1s;
+}
+
+/* married */
+#married{
+position:fixed;
+top:60%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:70px;
+opacity:0;
+transition:1s;
+}
+
+/* final msg */
+#finalmsg{
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+font-size:50px;
+color:pink;
+opacity:0;
+transition:2s;
+}
+
+/* shake */
+@keyframes shake{
+0%{transform:translate(0,0)}
+20%{transform:translate(-6px,6px)}
+40%{transform:translate(6px,-6px)}
+60%{transform:translate(-6px,4px)}
+80%{transform:translate(6px,-4px)}
+100%{transform:translate(0,0)}
+}
+.shake{animation:shake .6s ease;}
+
+.flash{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+opacity:0;
+pointer-events:none;
+}
+
+/* love blast */
+#loveBlast{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+font-size:120px;
+color:red;
+text-shadow:0 0 40px red;
+opacity:0;
+transition:1.2s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div id="main">
+<h1>Will you marry me Mansi? 💍</h1>
+<p>You are my forever ❤️</p>
+<img src="photos/p1.jpg" id="photo">
+<br>
+<button id="yesBtn" onclick="startFinal()">YES ❤️</button>
+</div>
+
+<div id="ring">💍</div>
+<div id="married">👰🤵</div>
+<div id="finalmsg">Mrs Sharma Soon… ❤️</div>
+<div id="loveBlast">I LOVE YOU MANSI ❤️</div>
+<div id="flash" class="flash"></div>
+
+<audio id="music" src="music/song1.mp3" loop></audio>
+
+<script>
+
+// entry
+window.onload=()=>{
+entryBlast();
+document.getElementById("music").play().catch(()=>{});
+setTimeout(()=>{document.getElementById("main").classList.add("show");},1400);
+}
+
+// entry hearts
+function entryBlast(){
+for(let i=0;i<70;i++){
+setTimeout(()=>{
+let el=document.createElement("div");
+let emojis=["❤️","💖","💋","😘"];
+el.className="blast";
+el.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+let x=(Math.random()*900)-450;
+let y=(Math.random()*600)-300;
+
+el.style.transform=`translate(${x}px,${y}px)`;
+el.style.opacity="0";
+
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),1600);
+},i*20);
+}
+}
+
+
+// FINAL CLICK
+function startFinal(){
+
+// hide button
+document.getElementById("yesBtn").style.display="none";
+
+// shake
+document.body.classList.add("shake");
+setTimeout(()=>document.body.classList.remove("shake"),700);
+
+// emoji burst
+for(let i=0;i<140;i++){
+setTimeout(()=>{
+let el=document.createElement("div");
+let emojis=["❤️","💖","💋","✨","💍","😘"];
+el.className="blast";
+el.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+let x=(Math.random()*1200)-600;
+let y=(Math.random()*800)-400;
+
+el.style.transform=`translate(${x}px,${y}px)`;
+el.style.opacity="0";
+
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),2000);
+},i*15);
+}
+
+// flash
+setTimeout(()=>{
+let fl=document.getElementById("flash");
+fl.style.opacity="1";
+setTimeout(()=>fl.style.opacity="0",200);
+},3200);
+
+// fireworks
+for(let i=0;i<50;i++){
+setTimeout(()=>{
+let fw=document.createElement("div");
+fw.innerHTML="✨";
+fw.style.position="fixed";
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*60+"vh";
+fw.style.fontSize="40px";
+fw.style.color="gold";
+fw.style.textShadow="0 0 20px gold";
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1500);
+},i*120);
+}
+
+// ring
+setTimeout(()=>{
+let r=document.getElementById("ring");
+r.style.opacity="1";
+r.style.transform="translate(-50%,-50%) scale(1.5)";
+},800);
+
+// married
+setTimeout(()=>{
+document.getElementById("married").style.opacity="1";
+},1800);
+
+// love blast
+setTimeout(()=>{
+let love=document.getElementById("loveBlast");
+love.style.opacity="1";
+love.style.transform="translate(-50%,-50%) scale(1)";
+},2500);
+
+// final msg
+setTimeout(()=>{
+document.getElementById("finalmsg").style.opacity="1";
+},4200);
+
+// fade end
+setTimeout(()=>{
+document.body.style.transition="3s";
+document.body.style.background="#000";
+},7000);
+}
+</script>
+
+</body>
+</html>
